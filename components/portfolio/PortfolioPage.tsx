@@ -1,3 +1,5 @@
+"use client";
+
 import type { PortfolioData } from "@/lib/data/portfolio";
 import { AboutSection } from "./AboutSection";
 import { ContactSection } from "./ContactSection";
@@ -6,8 +8,10 @@ import { HeroSection, SiteHeader } from "./HeroSection";
 import { ProjectsSection } from "./ProjectsSection";
 import { EasterEggProvider } from "./EasterEgg";
 import { WindowManagerProvider, WindowTaskbar } from "./WindowManager";
+import { Snowfall } from "react-snowfall/lib/Snowfall";
 
 export function PortfolioPage({ data }: { data: PortfolioData }) {
+  const isDecember = new Date().getMonth() === 11;
   return (
     <EasterEggProvider
       name={data.profile.name}
@@ -16,12 +20,15 @@ export function PortfolioPage({ data }: { data: PortfolioData }) {
       secondBio={data.profile.secondBio}
       skills={data.skills}
       resumeAvailable={Boolean(data.resumeUrl)}
-    >
+    >    
       <WindowManagerProvider>
         <main className="desktop-shell">
           <SiteHeader
             profile={data.profile}
             resumeAvailable={Boolean(data.resumeUrl)}
+          />
+          <Snowfall
+            snowflakeCount={Number(isDecember) * 200}
           />
           <HeroSection data={data} />
           <AboutSection data={data} />
